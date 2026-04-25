@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setiajiz Travel - Brand Guidelines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Design Tokens from DESIGN.md */
+        :root {
+            /* Colors */
+            --color-primary: #111111;
+            --color-secondary: #71717A;
+            --color-tertiary: #D4FF00;
+            --color-neutral: #FFFFFF;
+            --color-neutral-subtle: #F9F9F9;
+            --color-inverse: #27272A;
+
+            /* Rounded */
+            --rounded-sm: 12px;
+            --rounded-md: 24px;
+            --rounded-full: 9999px;
+
+            /* Spacing */
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 40px;
+            --space-2xl: 64px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--color-primary);
+            background-color: var(--color-neutral-subtle);
+            padding: var(--space-xl);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--color-neutral);
+            border-radius: var(--rounded-md);
+            padding: var(--space-2xl);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-md);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-top: var(--space-xl);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .desc {
+            color: var(--color-secondary);
+            margin-bottom: var(--space-xl);
+            font-size: 1.125rem;
+        }
+
+        /* Color Swatches */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .swatch-card {
+            border-radius: var(--rounded-sm);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            background: var(--color-neutral);
+        }
+
+        .swatch {
+            height: 100px;
+            width: 100%;
+        }
+
+        .swatch-info {
+            padding: var(--space-sm) var(--space-md);
+        }
+
+        .swatch-name {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .swatch-hex {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--color-secondary);
+        }
+
+        /* Typography */
+        .type-sample {
+            margin-bottom: var(--space-md);
+            padding: var(--space-md);
+            background: var(--color-neutral-subtle);
+            border-radius: var(--rounded-sm);
+        }
+
+        .label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-secondary);
+            margin-bottom: var(--space-sm);
+            display: block;
+        }
+
+        .font-outfit { font-family: 'Outfit', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+
+        /* Components */
+        .component-section {
+            display: flex;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: var(--space-md) var(--space-xl);
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--color-tertiary);
+            color: var(--color-primary);
+            border-radius: var(--rounded-full);
+            box-shadow: 0 4px 12px rgba(212, 255, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-inverse);
+            color: var(--color-neutral);
+            border-radius: var(--rounded-full);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-inverse);
+            border-radius: var(--rounded-full);
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .card {
+            background-color: var(--color-neutral);
+            border-radius: var(--rounded-md);
+            padding: var(--space-lg);
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: var(--color-tertiary);
+            color: var(--color-primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: var(--rounded-full);
+            margin-bottom: var(--space-md);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .card-text {
+            color: var(--color-secondary);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .facility-list {
+            display: flex;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .facility-item {
+            background: var(--color-neutral-subtle);
+            padding: 8px 12px;
+            border-radius: var(--rounded-sm);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Setiajiz Travel</h1>
+    <p class="desc">Design System & Brand Guidelines</p>
+
+    <section>
+        <h2>1. Colors</h2>
+        <div class="color-grid">
+            <div class="swatch-card">
+                <div class="swatch" style="background-color: var(--color-primary);"></div>
+                <div class="swatch-info">
+                    <div class="swatch-name">Primary</div>
+                    <div class="swatch-hex">#111111</div>
+                </div>
+            </div>
+            <div class="swatch-card">
+                <div class="swatch" style="background-color: var(--color-secondary);"></div>
+                <div class="swatch-info">
+                    <div class="swatch-name">Secondary</div>
+                    <div class="swatch-hex">#71717A</div>
+                </div>
+            </div>
+            <div class="swatch-card">
+                <div class="swatch" style="background-color: var(--color-tertiary);"></div>
+                <div class="swatch-info">
+                    <div class="swatch-name">Tertiary (Accent)</div>
+                    <div class="swatch-hex">#D4FF00</div>
+                </div>
+            </div>
+            <div class="swatch-card">
+                <div class="swatch" style="background-color: var(--color-neutral); border-bottom: 1px solid #E5E7EB;"></div>
+                <div class="swatch-info">
+                    <div class="swatch-name">Neutral</div>
+                    <div class="swatch-hex">#FFFFFF</div>
+                </div>
+            </div>
+            <div class="swatch-card">
+                <div class="swatch" style="background-color: var(--color-neutral-subtle);"></div>
+                <div class="swatch-info">
+                    <div class="swatch-name">Neutral Subtle</div>
+                    <div class="swatch-hex">#F9F9F9</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Typography</h2>
+        
+        <div class="type-sample">
+            <span class="label">Heading 1 (H1) - Outfit, 700, 2.5rem</span>
+            <div style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em;">
+                Sleep Now, Wake Up There.
+            </div>
+        </div>
+
+        <div class="type-sample">
+            <span class="label">Heading 2 (H2) - Outfit, 600, 1.75rem</span>
+            <div style="font-family: 'Outfit', sans-serif; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em;">
+                Premium Facilities
+            </div>
+        </div>
+
+        <div class="type-sample">
+            <span class="label">Body - Inter, 400, 1rem</span>
+            <div style="font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.6; max-width: 600px;">
+                Nikmati perjalanan tanpa hambatan dengan fasilitas lengkap. Cukup duduk manis, nikmati selimut hangat, dan Anda akan tiba di kota tujuan dengan perasaan segar.
+            </div>
+        </div>
+
+        <div class="type-sample">
+            <span class="label">Button Label - Inter, 600, 0.875rem</span>
+            <div style="font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 600;">
+                BOOK TICKET NOW
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Components: Buttons</h2>
+        <div class="component-section" style="padding: var(--space-md); background: var(--color-neutral-subtle); border-radius: var(--rounded-md);">
+            <button class="btn btn-primary">Book Ticket</button>
+            <button class="btn btn-secondary">View Schedules</button>
+            <button class="btn btn-outline">Learn More</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Components: Cards</h2>
+        <div class="card-grid">
+            <!-- Sample Card 1 -->
+            <div class="card">
+                <span class="card-tag">Executive Class</span>
+                <h3 class="card-title font-outfit">Jakarta to Bandung</h3>
+                <p class="card-text">Berangkat: 08.00 WIB<br>Tiba: 11.30 WIB</p>
+                
+                <div class="facility-list">
+                    <span class="facility-item">WiFi</span>
+                    <span class="facility-item">Snack</span>
+                    <span class="facility-item">Sleeper Seat</span>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;">Pilih Kursi</button>
+            </div>
+
+            <!-- Sample Card 2 -->
+            <div class="card" style="background-color: var(--color-primary); color: var(--color-neutral);">
+                <span class="card-tag" style="background: var(--color-neutral); color: var(--color-primary);">Promo Mahasiswa</span>
+                <h3 class="card-title font-outfit" style="color: var(--color-neutral);">Bandung to Jogja</h3>
+                <p class="card-text" style="color: #A1A1AA;">Berangkat: 19.00 WIB<br>Tiba: 05.00 WIB</p>
+                
+                <div class="facility-list">
+                    <span class="facility-item" style="background: #27272A; color: white;">Full AC</span>
+                    <span class="facility-item" style="background: #27272A; color: white;">Bantal Selimut</span>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;">Ambil Promo</button>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
